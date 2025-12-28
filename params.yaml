@@ -1,0 +1,38 @@
+sim:
+  dt: 0.001
+  ctr_dt: 0.001
+  time_end: 5
+mech:
+  mu: 40
+  ms: 535
+  g: 9.81
+  ct: 300
+  cs: 3002.3
+  kt: 350000
+  ks: 96000
+  damping_range: [300, 15000]
+  suspension_travel_limits: [0.02, 0.12]  # [min, max] relative displacement (xs - xu) in meters
+  end_stop_stiffness: 1000000  # Very stiff spring at end stops (N/m)
+  tire_radius: 0.2413
+  L0: 0.055
+  max_position: 1.0
+  max_velocity: 150.0
+ctrl:
+  method: "passive" #'skyhook', 'groundhook', 'hybrid' or 'passive' also *_binary
+ctrl_skyhook:
+  G_sky: 8000
+ctrl_groundhook:
+  G_ground: 2000
+ctrl_hybrid:
+  G_hybrid: 8000
+  alpha: 0.5
+road:
+  offset: 0
+  amplitude: 0.015  # Road amplitude (1.5 cm)
+  frequency: 0.5    # Road frequency (0.5 Hz)
+  profile_type: "step"  # Options: "sinusoidal", "step", "random"
+init:
+  xu: 0 # Relative position from equilibrium (unsprung mass)
+  xs: 0 # Relative position from equilibrium (sprung mass)
+  xdu: 0
+  xds: 0
